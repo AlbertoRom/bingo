@@ -1,0 +1,74 @@
+/* Estructura de la página: contenedor, cabecera, pestañas y secciones */
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: max(16px, 3vw);
+}
+
+.header {
+  flex: none;
+  background: var(--red);
+  color: #fff;
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-block: 14px;
+}
+
+.header__title {
+  flex: 1 1 200px;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 99px;
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.tab[aria-current="page"] {
+  background: #fff;
+  color: #a5142a;
+}
+
+.main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  .header__inner {
+    flex-direction: column;
+  }
+
+  .header__title {
+    flex: none;
+    text-align: center;
+  }
+}

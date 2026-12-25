@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Bingo</title>
+  <meta name="claude:search" content="Bingo de 90 bolas en español. Genera cartones y los descarga en PDF para imprimir, y saca bolas en directo con botones para parar, continuar, dar el ganador y empezar otra partida. Escenario rojo con una bola grande y panel del 1 al 90. Bombo virtual, lotería casera, cartones de bingo.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/partida.css">
+  <link rel="stylesheet" href="css/cartones.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <h1 class="header__title" id="page-title">Bingo</h1>
+      <nav class="tabs" aria-label="Secciones">
+        <a class="tab" href="#partida">Partida</a>
+        <a class="tab" href="#cartones">Cartones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Partida en directo -->
+    <section class="view view--partida" id="view-partida">
+      <div class="container stage">
+        <p class="winner" id="winner" role="status" hidden>¡Tenemos ganador!</p>
+
+        <div class="draw">
+          <div class="ball" id="ball"><b class="ball__number" id="ball-number">?</b></div>
+          <p class="draw__status" id="draw-status" aria-live="polite"></p>
+          <div class="progress" id="progress"><i class="progress__fill" id="progress-fill"></i></div>
+          <div class="actions" id="game-actions"></div>
+          <div class="recent" id="recent" aria-label="Bolas anteriores"></div>
+        </div>
+
+        <div class="board" id="board" aria-label="Números del 1 al 90"></div>
+
+        <div class="options">
+          <label class="options__item" id="seconds-field">
+            Una bola cada
+            <select id="seconds">
+              <option value="3">3 s</option>
+              <option value="4">4 s</option>
+              <option value="5">5 s</option>
+              <option value="6">6 s</option>
+              <option value="8">8 s</option>
+              <option value="10">10 s</option>
+              <option value="15">15 s</option>
+            </select>
+          </label>
+          <label class="options__item" id="voice-field">
+            <input type="checkbox" id="voice"> Cantar los números
+          </label>
+          <button class="button" type="button" data-action="fullscreen">Pantalla completa</button>
+        </div>
+
+        <p class="sync-message" id="sync-message" role="status" hidden></p>
+      </div>
+    </section>
+
+    <!-- Generador de cartones -->
+    <section class="view" id="view-cartones" hidden>
+      <div class="generator">
+        <form class="container generator__form" id="cards-form">
+          <label class="field">
+            Título del cartón
+            <input id="card-title" maxlength="32" autocomplete="off">
+          </label>
+          <label class="field">
+            Cuántos cartones
+            <input id="card-count" type="number" min="1" max="500" inputmode="numeric">
+          </label>
+          <label class="field">
+            Cartones por hoja
+            <select id="cards-per-page">
+              <option value="2">2 (muy grandes)</option>
+              <option value="3">3 (grandes)</option>
+              <option value="4">4 (medianos)</option>
+              <option value="8">8 (pequeños)</option>
+            </select>
+          </label>
+          <label class="field">
+            Color
+            <select id="card-color">
+              <option value="207,32,56">Rojo</option>
+              <option value="24,92,176">Azul</option>
+              <option value="22,120,74">Verde</option>
+              <option value="122,52,160">Morado</option>
+              <option value="0,0,0">Blanco y negro</option>
+            </select>
+          </label>
+          <div class="generator__submit">
+            <button class="button button--red" id="download-pdf" type="submit">Descargar PDF para imprimir</button>
+            <span class="muted" id="pdf-message" role="status"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="container">
+        <div class="cards-header">
+          <h2 id="cards-heading">Cartones</h2>
+          <button class="button" type="button" id="new-cards">Generar otros distintos</button>
+        </div>
+        <div class="cards-grid" id="cards-grid"></div>
+        <div class="cards-more">
+          <button class="button" type="button" id="more-cards">Ver más cartones</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmaciones -->
+  <dialog class="dialog" id="winner-dialog" aria-labelledby="winner-dialog-title">
+    <form class="dialog__form" method="dialog">
+      <h2 id="winner-dialog-title">¿Seguro que hay ganador?</h2>
+      <p>Si aceptas, la partida termina.</p>
+      <div class="actions">
+        <button class="button button--primary" value="confirm">Sí, hay ganador</button>
+        <button class="button" value="cancel">No, volver</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="new-game-dialog" aria-labelledby="new-game-dialog-title">
+    <form class="dialog__form" method="dialog">
+      <h2 id="new-game-dialog-title">¿Empezar otra partida?</h2>
+      <p>Se borran las bolas que ya han salido. Los cartones siguen siendo los mismos.</p>
+      <div class="actions">
+        <button class="button button--primary" value="confirm">Nueva partida</button>
+        <button class="button" value="cancel">Volver</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

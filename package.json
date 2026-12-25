@@ -1,0 +1,11 @@
+{
+  "name": "bingo-web",
+  "version": "1.0.0",
+  "description": "Bingo de 90 bolas con cartones para imprimir",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test"
+  }
+}
