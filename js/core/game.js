@@ -1,11 +1,11 @@
 /** Reglas y acciones de la partida: sacar bolas, parar, continuar, terminar y reiniciar. */
 
 import { STATUS, TOTAL_BALLS } from '../config.js';
+import { keepScreenOn } from '../services/screen.js';
 import { getState, isHost, subscribe, update } from './state.js';
 import { randomInt } from './utils.js';
 
 let timer = null;
-let wakeLock = null;
 
 function clearTimer() {
   clearTimeout(timer);
@@ -17,20 +17,6 @@ function scheduleNextBall() {
   timer = setTimeout(() => {
     if (isHost() && getState().status === STATUS.RUNNING) drawBall(STATUS.RUNNING);
   }, getState().seconds * 1000);
-}
-
-/** Evita que la pantalla se apague durante la partida, si el navegador lo permite. */
-async function keepScreenOn(enabled) {
-  try {
-    if (enabled) {
-      wakeLock ??= await navigator.wakeLock.request('screen');
-    } else {
-      await wakeLock?.release();
-      wakeLock = null;
-    }
-  } catch {
-    // No disponible en este navegador
-  }
 }
 
 function drawBall(status) {

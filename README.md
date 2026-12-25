@@ -23,7 +23,9 @@ bingo-web/
 │   ├── layout.css        Cabecera, pestañas y contenedor
 │   ├── components.css    Botones, campos, cartón y diálogos
 │   ├── partida.css       Sección Partida
-│   └── cartones.css      Sección Cartones
+│   ├── cartones.css      Sección Cartones
+│   ├── enviar.css        Diálogo para mandar cartones
+│   └── jugador.css       Cartón en el móvil
 ├── js/
 │   ├── main.js           Punto de entrada
 │   ├── config.js         Constantes
@@ -31,9 +33,10 @@ bingo-web/
 │   │   ├── state.js      Estado y suscripciones
 │   │   ├── game.js       Acciones de la partida
 │   │   ├── cards.js      Generador de cartones
+│   │   ├── card-link.js  Dirección de cada cartón
 │   │   ├── storage.js    Guardado en el navegador
 │   │   └── utils.js      Utilidades
-│   ├── services/         Voz, PDF, descargas y partida compartida
+│   ├── services/         Voz, PDF, QR, descargas y partida compartida
 │   └── views/            Lo que se ve en cada sección y el router
 └── tests/                Pruebas
 ```
@@ -46,4 +49,10 @@ bingo-web/
 
 La partida compartida entre dispositivos (`services/sync.js`) usa la base de datos de Claude. En otro hosting no se activa y el resto funciona igual. Para tenerla allí, basta con cambiar ese archivo.
 
-jsPDF y la tipografía Rubik se cargan de internet.
+## Cartones en el móvil
+
+Cada cartón tiene su dirección: `#carton-SEMILLA-POSICIÓN`. Al abrirla se genera el mismo cartón, sin base de datos, y lo tachado se guarda en ese móvil. No hay marcas ni avisos automáticos.
+
+Los enlaces usan la dirección en la que esté publicada la web, así que en local solo se abren en tu ordenador. Dentro de Claude usan `CLAUDE_URL`, en `js/config.js`.
+
+jsPDF, qrcode-generator y la tipografía Rubik se cargan de internet.

@@ -1,0 +1,76 @@
+/* Cartón en el móvil */
+
+.is-player { background: var(--red); }
+.is-player .tabs { display: none; }
+.is-player .header__title { text-align: center; }
+
+.view--player {
+  margin-block: auto;
+  color: #fff;
+}
+
+.player {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 860px;
+  padding-block: 12px 28px;
+  padding-inline: max(8px, 2vw);
+  text-align: center;
+}
+
+.player-card {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 14px;
+  background: #e9b9c1;
+}
+
+.player-card__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.5;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 900 clamp(19px, 5.4vw, 44px)/1 var(--font);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.player-card__cell--empty {
+  background: #f8dde1;
+  cursor: default;
+}
+
+/* Número tachado: fondo dorado y un aspa */
+.player-card__cell[aria-pressed="true"] { background: var(--gold); }
+
+.player-card__cell[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 12% 8%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 2px), var(--red) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 2px)),
+    linear-gradient(to bottom right, transparent calc(50% - 2px), var(--red) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 2px));
+}
+
+.player-card__cell:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+/* Con el móvil en horizontal, el cartón cabe entero */
+@media (orientation: landscape) and (max-height: 560px) {
+  .player-card__cell { aspect-ratio: 1 / .8; }
+}

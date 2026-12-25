@@ -1,0 +1,32 @@
+/* Diálogo para mandar cartones al móvil */
+
+.send {
+  justify-items: center;
+  text-align: center;
+}
+
+.send__remaining {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.send__qr {
+  width: min(250px, 70vw);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.send__qr svg {
+  display: block;
+  width: 100%;
+  fill: #000;
+}
+
+.send__link { text-overflow: ellipsis; }
+
+.send a.button {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}

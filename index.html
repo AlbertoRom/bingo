@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Bingo</title>
-  <meta name="claude:search" content="Bingo de 90 bolas en español. Genera cartones y los descarga en PDF para imprimir, y saca bolas en directo con botones para parar, continuar, dar el ganador y empezar otra partida. Escenario rojo con una bola grande y panel del 1 al 90. Bombo virtual, lotería casera, cartones de bingo.">
+  <meta name="claude:search" content="Bingo de 90 bolas en español. Genera cartones y los descarga en PDF para imprimir o los manda al móvil con un enlace o QR para tachar a mano, y saca bolas en directo con botones para parar, continuar, dar el ganador y empezar otra partida. Escenario rojo con una bola grande y panel del 1 al 90. Bombo virtual, lotería casera, cartones de bingo.">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/partida.css">
   <link rel="stylesheet" href="css/cartones.css">
+  <link rel="stylesheet" href="css/enviar.css">
+  <link rel="stylesheet" href="css/jugador.css">
 </head>
 <body>
   <header class="header">
@@ -104,12 +106,25 @@
       <div class="container">
         <div class="cards-header">
           <h2 id="cards-heading">Cartones</h2>
-          <button class="button" type="button" id="new-cards">Generar otros distintos</button>
+          <div class="actions">
+            <button class="button button--red" type="button" id="send-cards">Enviar al móvil</button>
+            <button class="button" type="button" id="new-cards">Generar otros distintos</button>
+          </div>
+          <p class="muted" id="sent-note" role="status" hidden></p>
         </div>
         <div class="cards-grid" id="cards-grid"></div>
         <div class="cards-more">
           <button class="button" type="button" id="more-cards">Ver más cartones</button>
         </div>
+      </div>
+    </section>
+
+    <!-- Cartón de un jugador en su móvil -->
+    <section class="view view--player" id="view-jugador" hidden>
+      <div class="container player">
+        <p>Toca un número para tacharlo. Si te equivocas, tócalo otra vez.</p>
+        <div class="player-card" id="player-grid" role="group" aria-label="Tu cartón"></div>
+        <button class="button" type="button" id="clear-marks">Borrar lo tachado</button>
       </div>
     </section>
   </main>
@@ -137,6 +152,41 @@
     </form>
   </dialog>
 
+  <dialog class="dialog" id="clear-dialog" aria-labelledby="clear-dialog-title">
+    <form class="dialog__form" method="dialog">
+      <h2 id="clear-dialog-title">¿Borrar lo tachado?</h2>
+      <p>El cartón vuelve a quedar limpio, listo para otra partida.</p>
+      <div class="actions">
+        <button class="button button--primary" value="confirm">Borrar</button>
+        <button class="button" value="cancel">Volver</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Enviar cartones al móvil -->
+  <dialog class="dialog" id="send-dialog" aria-labelledby="send-dialog-title">
+    <form class="dialog__form send" method="dialog">
+      <div>
+        <h2 id="send-dialog-title">Cartón 1 de 1</h2>
+        <p class="send__remaining" id="send-remaining"></p>
+      </div>
+      <p>Que lo escanee con la cámara, o mándale el enlace. Cada persona recibe uno distinto.</p>
+      <div class="send__qr" id="send-qr"></div>
+      <div class="actions">
+        <a class="button button--primary" id="send-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="button" type="button" id="send-copy">Copiar enlace</button>
+      </div>
+      <input class="send__link" id="send-link" readonly aria-label="Enlace del cartón">
+      <p class="muted" id="send-message" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="send-previous">Anterior</button>
+        <button class="button" type="button" id="send-next">Siguiente persona</button>
+        <button class="button" value="close">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>

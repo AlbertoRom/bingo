@@ -7,6 +7,9 @@ export const MAX_SECONDS = 15;
 export const TITLE_LENGTH = 32;
 export const DEFAULT_TITLE = 'Bingo';
 
+/** Dirección de esta página en Claude, para los enlaces de los cartones. */
+export const CLAUDE_URL = 'https://claude.ai/artifact/CY9RPZS5Hp4D7J7ZPw84hF';
+
 /** Cartones que se muestran al principio y los que añade «Ver más». */
 export const PREVIEW_CARDS = 12;
 export const PREVIEW_STEP = 24;
@@ -31,4 +34,5 @@ export const STORAGE_KEYS = Object.freeze({
   DEVICE: 'bingo-dev',
   STATE: 'bingo-state',
   PREFERENCES: 'bingo-prefs',
+  MARKS: 'bingo-marks',
 });

@@ -30,11 +30,13 @@ const preferences = {
 function normalize(raw) {
   const status = raw.status ?? raw.st;
   const drawn = Array.isArray(raw.drawn) ? raw.drawn.map(Number) : [];
+  const count = clamp(raw.count ?? 20, 1, MAX_CARDS);
   return {
     updatedAt: Number(raw.updatedAt ?? raw.t) || 0,
     host: String(raw.host ?? deviceId),
     seed: String(raw.seed ?? raw.serie ?? randomCode()).slice(0, 10),
-    count: clamp(raw.count ?? 20, 1, MAX_CARDS),
+    count,
+    sent: clamp(raw.sent ?? 0, 0, count), // cartones ya enviados al móvil, por orden
     title: String(raw.title ?? 'Bingo').slice(0, TITLE_LENGTH),
     seconds: clamp(raw.seconds ?? raw.sec ?? 5, MIN_SECONDS, MAX_SECONDS),
     drawn: [...new Set(drawn)].filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_BALLS),

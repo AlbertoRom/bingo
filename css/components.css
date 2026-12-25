@@ -55,6 +55,8 @@
   color: var(--ink);
 }
 
+.card--sent { opacity: .45; }
+
 .card__title {
   padding: 5px 12px;
   background: var(--red);
