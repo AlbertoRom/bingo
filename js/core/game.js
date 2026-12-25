@@ -3,7 +3,7 @@
 import { MAX_VOICE_WAIT, STATUS, TOTAL_BALLS } from '../config.js';
 import { keepScreenOn } from '../services/screen.js';
 import { isSpeaking } from '../services/voice.js';
-import { pickJokeNumbers } from './jokes.js';
+import { pickJokes } from './jokes.js';
 import { getState, isHost, subscribe, update } from './state.js';
 import { randomInt } from './utils.js';
 
@@ -73,7 +73,7 @@ export function finish() {
 }
 
 export function reset() {
-  update({ drawn: [], status: STATUS.IDLE, call: null, jokes: pickJokeNumbers() });
+  update({ drawn: [], status: STATUS.IDLE, call: null, jokes: pickJokes() });
 }
 
 /** Pasa a llevar la partida desde este dispositivo. */

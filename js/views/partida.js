@@ -134,7 +134,7 @@ function renderBall({ drawn, jokes }) {
     elements.ball.classList.remove('ball--new');
     void elements.ball.offsetWidth; // reinicia la animación
     elements.ball.classList.add('ball--new');
-    if (elements.voice.checked) sayNumber(last, jokes.includes(last) ? getJoke(last) : '');
+    if (elements.voice.checked) sayNumber(last, getJoke(last, jokes[last]));
   }
   ballsShown = drawn.length;
 }

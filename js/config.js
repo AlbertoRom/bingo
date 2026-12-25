@@ -28,8 +28,8 @@ export const CALL = Object.freeze({
   BINGO: 'bingo',
 });
 
-/** Bolas con chascarrillo en cada partida y espera máxima a que la voz termine. */
-export const JOKES_PER_GAME = 45;
+/** Bolas con chascarrillo en cada partida, y espera máxima a que la voz termine. */
+export const JOKES_PER_GAME = 60;
 export const MAX_VOICE_WAIT = 6000;
 
 export const STORAGE_KEYS = Object.freeze({
