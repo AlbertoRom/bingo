@@ -33,6 +33,7 @@ bingo-web/
 │   │   ├── state.js      Estado y suscripciones
 │   │   ├── game.js       Acciones de la partida
 │   │   ├── cards.js      Generador de cartones
+│   │   ├── jokes.js      Chascarrillos de cada bola
 │   │   ├── card-link.js  Dirección de cada cartón
 │   │   ├── storage.js    Guardado en el navegador
 │   │   └── utils.js      Utilidades

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Bingo</title>
-  <meta name="claude:search" content="Bingo de 90 bolas en español. Genera cartones y los descarga en PDF para imprimir o los manda al móvil con un enlace o QR para tachar a mano, y saca bolas en directo con botones para parar, continuar, dar el ganador y empezar otra partida. Escenario rojo con una bola grande y panel del 1 al 90. Bombo virtual, lotería casera, cartones de bingo.">
+  <meta name="claude:search" content="Bingo de 90 bolas en español. Genera cartones y los descarga en PDF para imprimir o los manda al móvil con un enlace o QR para tachar a mano, y saca bolas en directo con botones para parar, continuar, cantar línea o bingo, dar el ganador y empezar otra partida. Escenario rojo con una bola grande y panel del 1 al 90. Bombo virtual, lotería casera, cartones de bingo.">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
@@ -30,7 +30,7 @@
     <!-- Partida en directo -->
     <section class="view view--partida" id="view-partida">
       <div class="container stage">
-        <p class="winner" id="winner" role="status" hidden>¡Tenemos ganador!</p>
+        <p class="announcement" id="announcement" role="status" hidden></p>
 
         <div class="draw">
           <div class="ball" id="ball"><b class="ball__number" id="ball-number">?</b></div>

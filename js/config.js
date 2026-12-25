@@ -22,13 +22,15 @@ export const STATUS = Object.freeze({
   FINISHED: 'end',
 });
 
-/** Apodos tradicionales de algunas bolas. */
-export const NICKNAMES = Object.freeze({
-  15: 'la niña bonita',
-  22: 'los dos patitos',
-  33: 'la edad de Cristo',
-  90: 'el abuelo',
+/** Lo que puede cantar un jugador. Las dos cosas paran la partida. */
+export const CALL = Object.freeze({
+  LINE: 'linea',
+  BINGO: 'bingo',
 });
+
+/** Bolas con chascarrillo en cada partida y espera máxima a que la voz termine. */
+export const JOKES_PER_GAME = 45;
+export const MAX_VOICE_WAIT = 6000;
 
 export const STORAGE_KEYS = Object.freeze({
   DEVICE: 'bingo-dev',

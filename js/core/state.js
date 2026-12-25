@@ -6,8 +6,9 @@
  */
 
 import {
-  MAX_CARDS, MAX_SECONDS, MIN_SECONDS, STATUS, STORAGE_KEYS, TITLE_LENGTH, TOTAL_BALLS,
+  CALL, JOKES_PER_GAME, MAX_CARDS, MAX_SECONDS, MIN_SECONDS, STATUS, STORAGE_KEYS, TITLE_LENGTH, TOTAL_BALLS,
 } from '../config.js';
+import { pickJokeNumbers } from './jokes.js';
 import { read, write } from './storage.js';
 import { clamp, randomCode } from './utils.js';
 
@@ -26,10 +27,16 @@ const preferences = {
   ...read(STORAGE_KEYS.PREFERENCES),
 };
 
+/** Números del 1 al 90, sin repetir. */
+function toBalls(value) {
+  const numbers = Array.isArray(value) ? value.map(Number) : [];
+  return [...new Set(numbers)].filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_BALLS);
+}
+
 /** Valida datos guardados o recibidos. También entiende los nombres de la primera versión. */
 function normalize(raw) {
   const status = raw.status ?? raw.st;
-  const drawn = Array.isArray(raw.drawn) ? raw.drawn.map(Number) : [];
+  const jokes = toBalls(raw.jokes);
   const count = clamp(raw.count ?? 20, 1, MAX_CARDS);
   return {
     updatedAt: Number(raw.updatedAt ?? raw.t) || 0,
@@ -39,7 +46,9 @@ function normalize(raw) {
     sent: clamp(raw.sent ?? 0, 0, count), // cartones ya enviados al móvil, por orden
     title: String(raw.title ?? 'Bingo').slice(0, TITLE_LENGTH),
     seconds: clamp(raw.seconds ?? raw.sec ?? 5, MIN_SECONDS, MAX_SECONDS),
-    drawn: [...new Set(drawn)].filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_BALLS),
+    drawn: toBalls(raw.drawn),
+    jokes: jokes.length === JOKES_PER_GAME ? jokes : pickJokeNumbers(), // bolas con chascarrillo
+    call: Object.values(CALL).includes(raw.call) ? raw.call : null, // lo último que han cantado
     status: Object.values(STATUS).includes(status) ? status : STATUS.IDLE,
   };
 }

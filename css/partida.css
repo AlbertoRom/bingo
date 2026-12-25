@@ -14,13 +14,13 @@ body:has(#view-partida:not([hidden])) { background: var(--red); }
   padding-block: 20px;
 }
 
-.winner,
+.announcement,
 .options,
 .sync-message {
   grid-column: 1 / -1;
 }
 
-.winner {
+.announcement {
   padding: 14px 22px;
   border-radius: 18px;
   background: var(--gold);

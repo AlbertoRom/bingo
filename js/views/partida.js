@@ -1,17 +1,23 @@
 /** Sección «Partida»: pinta el estado y conecta los botones con las acciones. */
 
-import { DEFAULT_TITLE, NICKNAMES, STATUS, TOTAL_BALLS } from '../config.js';
+import { CALL, DEFAULT_TITLE, STATUS, TOTAL_BALLS } from '../config.js';
 import * as game from '../core/game.js';
+import { getJoke } from '../core/jokes.js';
 import {
   getPreferences, getState, isFollowing, isHost, setPreference, subscribe, update,
 } from '../core/state.js';
 import { byId, createElement } from '../core/utils.js';
 import { getSyncStatus } from '../services/sync.js';
-import { isVoiceSupported, sayNumber, stopVoice } from '../services/voice.js';
+import { isVoiceSupported, sayMessage, sayNumber, stopVoice } from '../services/voice.js';
+
+const CALL_TEXT = {
+  [CALL.LINE]: '¡Han cantado línea!',
+  [CALL.BINGO]: '¡Han cantado bingo!',
+};
 
 const elements = {
   title: byId('page-title'),
-  winner: byId('winner'),
+  announcement: byId('announcement'),
   ball: byId('ball'),
   number: byId('ball-number'),
   status: byId('draw-status'),
@@ -35,6 +41,8 @@ const actions = {
   resume: game.resume,
   draw: game.drawManually,
   takeControl: game.takeControl,
+  line: () => callOut(CALL.LINE),
+  bingo: () => callOut(CALL.BINGO),
   giveWinner: () => openDialog(elements.winnerDialog),
   newGame: () => (getState().status === STATUS.FINISHED ? game.reset() : openDialog(elements.newGameDialog)),
   fullscreen: toggleFullscreen,
@@ -43,6 +51,12 @@ const actions = {
 let ballsShown = getState().drawn.length;
 let currentButtons = '';
 let currentProgress = '';
+
+function callOut(call) {
+  game.callOut(call);
+  if (elements.voice.checked) sayMessage(CALL_TEXT[call]);
+  window.scrollTo({ top: 0 });
+}
 
 function openDialog(dialog) {
   dialog.returnValue = '';
@@ -63,15 +77,18 @@ function getButtons() {
   if (isFollowing()) return [];
   if (!isHost()) return [['takeControl', 'Llevar la partida desde aquí']];
 
-  const { status, drawn } = getState();
-  const hasBalls = drawn.length < TOTAL_BALLS;
+  const { status, drawn, call } = getState();
+  const callButtons = [['line', 'Línea'], ['bingo', 'Bingo']];
+  // Sin bolas en el bombo no se puede continuar
+  const resume = drawn.length < TOTAL_BALLS ? [['resume', 'Continuar', call !== CALL.BINGO]] : [];
+  const draw = resume.length ? [['draw', 'Sacar una bola']] : [];
+
   switch (status) {
     case STATUS.RUNNING:
-      return [['pause', 'Parar', true]];
+      return [['pause', 'Parar', true], ...callButtons];
     case STATUS.PAUSED:
-      return hasBalls
-        ? [['resume', 'Continuar', true], ['giveWinner', 'Dar ganador'], ['draw', 'Sacar una bola'], ['newGame', 'Nueva partida']]
-        : [['giveWinner', 'Dar ganador', true], ['newGame', 'Nueva partida']];
+      if (call === CALL.BINGO) return [['giveWinner', 'Hay ganador', true], ...resume];
+      return [...resume, ...callButtons, ...draw, ['newGame', 'Nueva partida']];
     case STATUS.FINISHED:
       return [['newGame', 'Nueva partida', true]];
     default:
@@ -98,14 +115,18 @@ function renderButtons() {
 function getStatusText({ drawn, status }) {
   if (!drawn.length) return isHost() ? 'Las 90 bolas están en el bombo' : 'Esperando la primera bola';
 
-  const nickname = NICKNAMES[drawn.at(-1)];
-  let text = `Bola ${drawn.length} de ${TOTAL_BALLS}`;
-  if (nickname) text += `: ${nickname}`;
-  if (status === STATUS.PAUSED) text += drawn.length === TOTAL_BALLS ? '. No quedan más' : '. Partida parada';
-  return text;
+  const text = `Bola ${drawn.length} de ${TOTAL_BALLS}`;
+  if (status !== STATUS.PAUSED) return text;
+  return `${text}. ${drawn.length === TOTAL_BALLS ? 'No quedan más' : 'Partida parada'}`;
 }
 
-function renderBall({ drawn }) {
+function renderAnnouncement({ status, call }) {
+  const text = status === STATUS.FINISHED ? '¡Tenemos ganador!' : CALL_TEXT[call] ?? '';
+  elements.announcement.textContent = text;
+  elements.announcement.hidden = !text;
+}
+
+function renderBall({ drawn, jokes }) {
   const last = drawn.at(-1);
   elements.number.textContent = last ?? '?';
 
@@ -113,7 +134,7 @@ function renderBall({ drawn }) {
     elements.ball.classList.remove('ball--new');
     void elements.ball.offsetWidth; // reinicia la animación
     elements.ball.classList.add('ball--new');
-    if (elements.voice.checked) sayNumber(last);
+    if (elements.voice.checked) sayNumber(last, jokes.includes(last) ? getJoke(last) : '');
   }
   ballsShown = drawn.length;
 }
@@ -165,7 +186,7 @@ function render() {
   const state = getState();
   elements.title.textContent = state.title || DEFAULT_TITLE;
   elements.status.textContent = getStatusText(state);
-  elements.winner.hidden = state.status !== STATUS.FINISHED;
+  renderAnnouncement(state);
   renderOptions(state);
   renderBall(state);
   renderBoard(state);
